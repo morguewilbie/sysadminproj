@@ -1,0 +1,24 @@
+# Copied + modified from local test
+---
+- name: Configure Windows Application Server
+  hosts: windows
+  gather_facts: false
+
+  tasks:
+  # IIS used for simple web server to test connectivity and idempotency of playbook
+    - name: Install IIS
+      ansible.windows.win_feature:
+        name: Web-Server
+        state: present
+        include_management_tools: true
+
+    - name: Start IIS
+      ansible.windows.win_service:
+        name: W3SVC
+        state: started
+        start_mode: auto
+
+    - name: Copy index.html
+      ansible.windows.win_copy:
+        src: index.html 
+        dest: 'C:\inetpub\wwwroot\index.html'
