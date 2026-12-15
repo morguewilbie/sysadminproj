@@ -6,7 +6,7 @@
     win22cis_rule_18_10_89_2_2: false #Rule disables WinRM connections
     win22cis_rule_2_3_1_3: false #Rule renames Administrator account (used on Dallas)
     win22cis_rule_1_2_3: false # Omitted cause it failed our hardening run
-    win22cis_rule_2_3_17_2: false
+    win22cis_rule_2_3_17_1: false #This rule disabled our Administrator 
 
   roles:
     - windows2022cis
