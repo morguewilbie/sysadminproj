@@ -1,0 +1,11 @@
+- name: Harden Johnnycade
+  hosts: johnnycade
+  become: true
+
+  vars:
+  # Disabling the following rules because they can disrupt connectivity/accounts
+    ubtu22cis_disruption_high: false
+    ubtu22cis_rule_1_4_1: false
+
+  roles:
+    - ubuntu22cis
