@@ -4,8 +4,36 @@
 
   vars:
   # Disabling the following rules because they can disrupt connectivity/accounts
-    ubtu22cis_disruption_high: false
+    ubtu22cis_disruption_high: true
     ubtu22cis_rule_1_4_1: false
+#    ubtu22cis_rule_6_3_1: false
+    ubtu22cis_aide_init_async: 3600
 
   roles:
-    - ubuntu22cis
+    - ubuntu22_cis
+
+  tasks:
+    - name: Set password quality requirements
+      lineinfile:
+        path: /etc/security/pwquality.conf
+        regexp: '^\s*#?\s*{{ item.split()[0] }}\s*='
+        line: "{{ item }}"
+      loop:
+        - minlen = 14
+        - minclass = 4
+        - dcredit = -1
+        - ucredit = -1
+        - lcredit = -1
+        - ocredit = -1
+        - difok = 2
+        - maxrepeat = 3
+        - maxsequence = 3
+        - dictcheck = 1
+        - enforcing = 1
+      tags: passwords
+
+    - name: Enforce password quality for root
+      lineinfile:
+        path: /etc/security/pwquality.conf
+        line: enforce_for_root
+      tags: passwords
