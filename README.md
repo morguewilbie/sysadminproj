@@ -4,9 +4,9 @@ Our project serves as a multi-server environment utilizing Windows and Linux env
 # Table of Contents
 - System Security Plan (SSP)
 - Architecture Diagram
-- [Compliance Scan Reports](\reports\report-overview.md)
+- [Compliance Scan Reports](reports\report-overview.md)
 - Automation Package
-    - [Dallas](\dallas\hardening.yaml)
+    - [Dallas](dallas\hardening.yaml)
 - Demonstration Video
 - Lessons Learned
 
