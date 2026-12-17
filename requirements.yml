@@ -1,0 +1,14 @@
+---
+roles:
+  - name: ubuntu22_cis
+    src: https://github.com/ansible-lockdown/UBUNTU22-CIS
+    scm: git
+  - name: windows2022cis
+    src: https://github.com/ansible-lockdown/Windows-2022-CIS
+    scm: git
+
+collections:
+  - name: ansible.posix
+  - name: community.general
+  - name: ansible.windows
+  - name: community.windows

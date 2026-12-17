@@ -1,0 +1,6 @@
+{{ file_managed_by_ansible }}
+
+# YOUR CHANGES WILL BE LOST!
+
+[Mount]
+Options={{ (ubtu22cis_tmp_partition_mount_options + (['nodev'] if ubtu22cis_rule_1_1_2_1_2 else []) + (['nosuid'] if ubtu22cis_rule_1_1_2_1_3 else []) + (['noexec'] if ubtu22cis_rule_1_1_2_1_4 else [])) | join(',') }}

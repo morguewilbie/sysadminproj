@@ -1,0 +1,342 @@
+---
+
+- name: "7.1.1 | PATCH | Ensure access to /etc/passwd is configured"
+  when: ubtu22cis_rule_7_1_1
+  tags:
+    - level1-server
+    - level1-workstation
+    - automated
+    - patch
+    - permissions
+    - rule_7.1.1
+    - NIST800-53R5_AC-3
+    - NIST800-53R5_MP-2
+  ansible.builtin.file:
+    path: /etc/passwd
+    owner: root
+    group: root
+    mode: 'u-x,go-wx'
+
+- name: "7.1.2 | PATCH | Ensure access to /etc/passwd- is configured"
+  when: ubtu22cis_rule_7_1_2
+  tags:
+    - level1-server
+    - level1-workstation
+    - automated
+    - patch
+    - permissions
+    - rule_7.1.2
+    - NIST800-53R5_AC-3
+    - NIST800-53R5_MP-2
+  ansible.builtin.file:
+    path: /etc/passwd-
+    owner: root
+    group: root
+    mode: 'u-x,go-wx'
+  failed_when: discovered_password_hyphen_file_exists.state not in ['file', 'hard', 'absent']
+  register: discovered_password_hyphen_file_exists
+
+- name: "7.1.3 | PATCH | Ensure access to /etc/group is configured"
+  when: ubtu22cis_rule_7_1_3
+  tags:
+    - level1-server
+    - level1-workstation
+    - automated
+    - patch
+    - permissions
+    - rule_7.1.3
+    - NIST800-53R5_AC-3
+    - NIST800-53R5_MP-2
+  ansible.builtin.file:
+    path: /etc/group
+    owner: root
+    group: root
+    mode: 'u-x,go-wx'
+
+- name: "7.1.4 | PATCH | Ensure access to /etc/group- is configured"
+  when: ubtu22cis_rule_7_1_4
+  tags:
+    - level1-server
+    - level1-workstation
+    - automated
+    - patch
+    - permissionss
+    - rule_7.1.4
+    - NIST800-53R5_AC-3
+    - NIST800-53R5_MP-2
+  ansible.builtin.file:
+    path: /etc/group-
+    owner: root
+    group: root
+    mode: 'u-x,go-wx'
+  failed_when: discovered_group_hyphen_file_exists.state not in ['file', 'hard', 'absent']
+  register: discovered_group_hyphen_file_exists
+
+- name: "7.1.5 | PATCH | Ensure access to /etc/shadow is configured"
+  when: ubtu22cis_rule_7_1_5
+  tags:
+    - level1-server
+    - level1-workstation
+    - automated
+    - patch
+    - permissions
+    - rule_7.1.5
+    - NIST800-53R5_AC-3
+    - NIST800-53R5_MP-2
+  ansible.builtin.file:
+    path: /etc/shadow
+    owner: root
+    group: root
+    mode: 'u-x,g-wx,o-rwx'
+
+- name: "7.1.6 | PATCH | Ensure access to /etc/shadow- is configured"
+  when: ubtu22cis_rule_7_1_6
+  tags:
+    - level1-server
+    - level1-workstation
+    - automated
+    - patch
+    - permissions
+    - rule_7.1.6
+    - NIST800-53R5_AC-3
+    - NIST800-53R5_MP-2
+  ansible.builtin.file:
+    path: /etc/shadow-
+    owner: root
+    group: root
+    mode: 'u-x,g-wx,o-rwx'
+  failed_when: discovered_shadows_hyphen_file_exists.state not in ['file', 'hard', 'absent']
+  register: discovered_shadows_hyphen_file_exists
+
+- name: "7.1.7 | PATCH | Ensure access to /etc/gshadow is configured"
+  when: ubtu22cis_rule_7_1_7
+  tags:
+    - level1-server
+    - level1-workstation
+    - automated
+    - patch
+    - permissions
+    - rule_7.1.7
+    - NIST800-53R5_AC-3
+    - NIST800-53R5_MP-2
+  ansible.builtin.file:
+    path: /etc/gshadow
+    owner: root
+    group: root
+    mode: 'u-x,g-wx,o-rwx'
+
+- name: "7.1.8 | PATCH | Ensure access to /etc/gshadow- is configured"
+  when: ubtu22cis_rule_7_1_8
+  tags:
+    - level1-server
+    - level1-workstation
+    - automated
+    - patch
+    - permissions
+    - rule_7.1.8
+    - NIST800-53R5_AC-3
+    - NIST800-53R5_MP-2
+  ansible.builtin.file:
+    path: /etc/gshadow-
+    owner: root
+    group: root
+    mode: 'u-x,g-wx,o-rwx'
+  failed_when: discovered_gshadow_hyphen_file_exists.state not in ['file', 'hard', 'absent']
+  register: discovered_gshadow_hyphen_file_exists
+
+- name: "7.1.9 | PATCH | Ensure access to /etc/shells is configured"
+  when: ubtu22cis_rule_7_1_9
+  tags:
+    - level1-server
+    - level1-workstation
+    - automated
+    - patch
+    - permissions
+    - rule_7.1.9
+    - NIST800-53R5_AC-3
+    - NIST800-53R5_MP-2
+  ansible.builtin.file:
+    path: /etc/shells
+    owner: root
+    group: root
+    mode: 'u-x,go-wx'
+
+- name: "7.1.10 | PATCH | Ensure access to /etc/security/opasswd is configured"
+  when: ubtu22cis_rule_7_1_10
+  tags:
+    - level1-server
+    - level1-workstation
+    - automated
+    - patch
+    - permissions
+    - rule_7.1.10
+    - NIST800-53R5_AC-3
+    - NIST800-53R5_MP-2
+  ansible.builtin.file:
+    path: "{{ item }}"
+    owner: root
+    group: root
+    mode: 'u-x,go-rwx'
+  failed_when: discovered_opasswd_file_exists.state not in ['file', 'hard', 'absent']
+  register: discovered_opasswd_file_exists
+  loop:
+    - /etc/security/opasswd
+    - /etc/security/opasswd.old
+
+- name: "7.1.11 | PATCH | Ensure world writable files and directories are secured"
+  when: ubtu22cis_rule_7_1_11
+  tags:
+    - level1-server
+    - level1-workstation
+    - automated
+    - patch
+    - files
+    - permissions
+    - rule_7.1.11
+    - NIST800-53R5_AC-3
+    - NIST800-53R5_MP-2
+  block:
+    - name: "7.1.11 | AUDIT | Ensure world writable files and directories are secured | Get list of world-writable files and directories without the sticky bit"
+      ansible.builtin.shell: |
+        set -o pipefail
+        findmnt -Dkerno fstype,target | awk '($1 !~ /^[[:space:]]*(nfs|proc|cifs|smb|vfat|iso9660|efivarfs|selinuxfs|ncpfs)/ && $2 !~ /^(\/run|\/tmp|\/var\/tmp)(\/|$)/){print $2}' | while IFS= read -r l_mount; do
+          find "$l_mount" -mount -xdev \( -path "*/containers/storage/*" -o -path "*/containerd/*" -o -path "*/kubelet/*" -o -path "/sys/*" -o -path "/snap/*" -o -path "/boot/efi/*" \) -prune -o \( -type f -perm -0002 -printf 'f %p\n' \) -o \( -type d -perm -0002 ! -perm -1000 -printf 'd %p\n' \) 2>/dev/null
+        done
+      args:
+        executable: /bin/bash
+      changed_when: false
+      failed_when: discovered_worldwriteable_files.rc not in [0, 1]
+      check_mode: false
+      register: discovered_worldwriteable_files
+
+    - name: "7.1.11 | PATCH | Ensure world writable files and directories are secured | Adjust world-writable files if they exist (Configurable)"
+      when:
+        - discovered_worldwriteable_files.stdout_lines is defined
+        - ubtu22cis_no_world_write_adjust
+      ansible.builtin.file:
+        path: '{{ item }}'
+        mode: 'o-w'
+        state: file
+      failed_when: discovered_worldwriteable_file_adjust.state | default('failed') not in ['file', 'hard', 'absent']
+      register: discovered_worldwriteable_file_adjust
+      loop: "{{ discovered_worldwriteable_files.stdout_lines | select('match', '^f ') | map('regex_replace', '^f ', '') | list }}"
+
+    - name: "7.1.11 | PATCH | Ensure world writable files and directories are secured | sticky bit set on world-writable directories"
+      when: discovered_worldwriteable_files.stdout_lines is defined
+      ansible.builtin.file:
+        path: "{{ item }}"
+        mode: 'a+t'
+      failed_when: discovered_worldwriteable_dir_sticky.state | default('failed') not in ['directory', 'absent']
+      register: discovered_worldwriteable_dir_sticky
+      loop: "{{ discovered_worldwriteable_files.stdout_lines | select('match', '^d ') | map('regex_replace', '^d ', '') | list }}"
+
+- name: "7.1.12 | PATCH | Ensure no files or directories without an owner and a group exist"
+  when: ubtu22cis_rule_7_1_12
+  tags:
+    - level1-server
+    - level1-workstation
+    - automated
+    - patch
+    - rule_7.1.12
+    - permissions
+    - NIST800-53R5_AC-3
+    - NIST800-53R5_MP-2
+  vars:
+    warn_control_id: '7.1.12'
+  block:
+    - name: "7.1.12 | AUDIT | Ensure no files or directories without an owner and a group exist | Get list files or directories"
+      ansible.builtin.command: find {{ item.mount }} -xdev {{ ubtu22cis_exclude_unowned_search_path }} \( -type f -o -type d \) \( -nouser -o -nogroup \) {{ ubtu22cis_exclude_unowned_filesystem_types }}
+      changed_when: false
+      failed_when: discovered_unowned_files.rc not in [0, 1]
+      check_mode: false
+      register: discovered_unowned_files
+      loop: "{{ ansible_facts['mounts'] | rejectattr('fstype', 'in', ['nfs', 'nfs4', 'proc', 'smb', 'cifs', 'vfat', 'iso9660', 'efivarfs', 'selinuxfs']) | rejectattr('mount', 'match', '/run/user/') | list }}"
+
+    - name: "7.1.12 | AUDIT | Ensure no files or directories without an owner and a group exist | Flatten no_user_items results for easier use"
+      ansible.builtin.set_fact:
+        discovered_unowned_files_flatten: "{{ discovered_unowned_files.results | map(attribute='stdout_lines') | flatten }}"
+
+    - name: "7.1.12 | AUDIT | Ensure no files or directories without an owner and a group exist | Alert on unowned files and directories"
+      when:
+        - not ubtu22cis_ownership_adjust
+        - discovered_unowned_files_flatten | length > 0
+      ansible.builtin.debug:
+        msg:
+          - "Warning!! You have unowned files and are configured to not auto-remediate for this task"
+          - "Please review the files/directories below and assign an owner"
+          - "{{ discovered_unowned_files_flatten }}"
+
+    - name: "7.1.12 | PATCH | Ensure no files or directories without an owner and a group exist | Set files/directories to configured owner and group"
+      when:
+        - ubtu22cis_ownership_adjust
+        - discovered_unowned_files_flatten | length > 0
+      ansible.builtin.file:
+        path: "{{ item }}"
+        owner: "{{ ubtu22cis_unowned_owner }}"
+        group: "{{ ubtu22cis_ungrouped_group }}"
+      with_items:
+        - "{{ discovered_unowned_files_flatten }}"
+
+    - name: "7.1.12 | AUDIT | Ensure no files or directories without an owner and a group exist | Warn Count"
+      when:
+        - not ubtu22cis_ownership_adjust
+        - discovered_unowned_files_flatten | length > 0
+      ansible.builtin.import_tasks:
+        file: warning_facts.yml
+
+- name: "7.1.13 | AUDIT | Ensure SUID and SGID files are reviewed"
+  when: ubtu22cis_rule_7_1_13
+  tags:
+    - level1-server
+    - level1-workstation
+    - manual
+    - audit
+    - rule_7.1.13
+    - permissions
+    - NIST800-53R5_CM-1
+    - NIST800-53R5_CM-2
+    - NIST800-53R5_CM-6
+    - NIST800-53R5_CM-7
+    - NIST800-53R5_IA-5
+    - NIST800-53R5_AC-3
+    - NIST800-53R5_MP-2
+  vars:
+    warn_control_id: '7.1.13'
+  block:
+    - name: "7.1.13 | AUDIT | Ensure SUID and SGID files are reviewed | Find SUID and SGID"
+      ansible.builtin.command: find {{ item.mount }} -xdev -type f \( -perm -02000 -o -perm -04000 \) -not -fstype nfs
+      changed_when: false
+      failed_when: discovered_suid_sgid_files.rc not in [0, 1]
+      check_mode: false
+      register: discovered_suid_sgid_files
+      loop: "{{ ansible_facts['mounts'] }}"
+
+    - name: "7.1.13 | AUDIT | Ensure SUID and SGID files are reviewed | Flatten suid_executables results for easier use"
+      ansible.builtin.set_fact:
+        discovered_suid_sgid_files_flatten: "{{ discovered_suid_sgid_files.results | map(attribute='stdout_lines') | flatten }}"
+
+    - name: "7.1.13 | AUDIT | Ensure SUID and SGID files are reviewed | Alert SUID executables exist"
+      when:
+        - discovered_suid_sgid_files_flatten | length > 0
+        - not ubtu22cis_suid_sgid_adjust
+      ansible.builtin.debug:
+        msg:
+          - "Warning!! You have SUID executables"
+          - "The files are listed below, please confirm the integrity of these binaries"
+          - "{{ discovered_suid_sgid_files_flatten }}"
+
+    - name: "7.1.13 | PATCH | Ensure SUID and SGID files are reviewed | Remove SUID bit"
+      when:
+        - ubtu22cis_suid_sgid_adjust
+        - discovered_suid_sgid_files_flatten | length > 0
+      ansible.builtin.file:
+        path: "{{ item }}"
+        mode: 'u-s'
+      loop: "{{ discovered_suid_sgid_files_flatten }}"
+
+    - name: "7.1.13 | AUDIT | Ensure SUID and SGID files are reviewed | Warn Count"
+      when:
+        - discovered_suid_sgid_files_flatten | length > 0
+        - not ubtu22cis_suid_sgid_adjust
+      ansible.builtin.import_tasks:
+        file: warning_facts.yml

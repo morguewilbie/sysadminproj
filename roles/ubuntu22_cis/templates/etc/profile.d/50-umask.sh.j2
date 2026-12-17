@@ -1,0 +1,7 @@
+{{ file_managed_by_ansible }}
+
+# Set umask {{ ubtu22cis_bash_umask }} unless the current umask is already as restrictive
+
+if [ "$(( $(umask) & 0{{ ubtu22cis_bash_umask }} ))" -ne "$(( 0{{ ubtu22cis_bash_umask }} ))" ]; then
+  umask {{ ubtu22cis_bash_umask }}
+fi

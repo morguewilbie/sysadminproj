@@ -1,0 +1,10 @@
+---
+- name: Hardening
+  hosts: ponyboy
+  become: true
+
+  vars:
+    # skipped rules go here, each with a comment saying why
+
+  roles:
+    - ubuntu22_cis
