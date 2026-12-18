@@ -2,14 +2,14 @@
 Our project serves as a multi-server environment utilizing Windows and Linux environments to demonstrate centralized logging and automated hardening using Ansible.
 
 # Table of Contents
-- [System Security Plan (SSP)](https://byu.box.com/s/o7a79eyre9v8nmh82v5zy2em499yxxvv)
+- [System Security Plan (SSP)](https://byu.box.com/s/nfjxtn1cob0fv1vymenoq5qf6j0qkcmw)
 - [Architecture Diagram](assets/Architecture-Diagram.png)
 - [Compliance Scan Reports](reports/report-overview.md)
 - Automation Packages
     - [Dallas](dallas/hardening.yaml)
     - [Ponyboy](ponyboy/hardening.yaml)
     - [Johnnycade](johnnycade/hardening.yaml)
-- Demonstration Video
+- [Demonstration Video](https://byu.box.com/s/80s4tfb68ni3ouzscvs0rqff2921lq65)
 - [Lessons Learned](lessons-learned.md)
 
 # Recreating this Environment
