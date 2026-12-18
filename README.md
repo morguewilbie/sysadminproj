@@ -18,6 +18,11 @@ The following instructions outline how to recreate our environment from Proxmox,
 
 ## Ponyboy
 1. Install the [Ubuntu 22.04.05 ISO](https://releases.ubuntu.com/jammy/) on Proxmox and go through configuration.
+2. Download the [SCAP Security Repo](https://github.com/ComplianceAsCode/content)
+```
+wget https://github.com/ComplianceAsCode/content/releases/download/v0.1.79/scap-security-guide-0.1.79.zip
+unzip scap-security-guide-0.1.79.zip
+```
 
 ## Dallas
 1. Install the [Windows Server 2022 ISO](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022) on Proxmox and complete initial configuration.
