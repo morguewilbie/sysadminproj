@@ -3,7 +3,7 @@ Our project serves as a multi-server environment utilizing Windows and Linux env
 
 # Table of Contents
 - [System Security Plan (SSP)](https://byu.box.com/s/o7a79eyre9v8nmh82v5zy2em499yxxvv)
-- Architecture Diagram
+- [Architecture Diagram](assets\Architecture-Diagram.png)
 - [Compliance Scan Reports](reports\report-overview.md)
 - Automation Packages
     - [Dallas](dallas\hardening.yaml)
