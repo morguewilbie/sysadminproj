@@ -13,7 +13,7 @@ Our project serves as a multi-server environment utilizing Windows and Linux env
 - [Lessons Learned](lessons-learned.md)
 
 # Recreating this Environment
-![alt text](assets/Architecture-Diagram.png)
+![alt text](assets/sys-architecture.png)
 The following instructions outline how to recreate our environment from Proxmox, server by server:
 
 ## Ponyboy
