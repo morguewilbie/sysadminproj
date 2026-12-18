@@ -4,7 +4,7 @@ Our project serves as a multi-server environment utilizing Windows and Linux env
 # Table of Contents
 - [System Security Plan (SSP)](https://byu.box.com/s/o7a79eyre9v8nmh82v5zy2em499yxxvv)
 - [Architecture Diagram](assets\Architecture-Diagram.png)
-- [Compliance Scan Reports](reports\report-overview.md)
+- [Compliance Scan Reports](reports/report-overview.md)
 - Automation Packages
     - [Dallas](dallas\hardening.yaml)
     - [Ponyboy](ponyboy\hardening.yaml)
@@ -13,6 +13,7 @@ Our project serves as a multi-server environment utilizing Windows and Linux env
 - [Lessons Learned](lessons-learned.md)
 
 # Recreating this Environment
+![alt text](assets\Architecture-Diagram.png)
 The following instructions outline how to recreate our environment from Proxmox, server by server:
 
 ## Ponyboy

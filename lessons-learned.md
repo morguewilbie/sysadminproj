@@ -8,11 +8,11 @@
 - Iteratively Changing the Playbook
     - Running the playbook for `dallas` took ~30 minutes and our initial tests would be interrupted because some hardening steps would stop our Ansible Controller (`sodapop`) from accessing the target system.
 - Reaching Compliance
-  - After running the hardening playbook and attempting to modify it to reach greater compliance, `johnnycade` only reached 80.51% compliance on its OpenSCAP report.
+  - After running the hardening playbook and attempting to modify it to reach greater compliance, `johnnycade` only reached 80.51% compliance on its OpenSCAP report. While this score was a significant improvement from the baseline, attempting to increase this score took a lot of time and didn't make much of a difference, and our score improvement capped around 80%. 
 
 # What We Would Do Differently
 - Intentional Configuration
-    - This project contains multiple "bandaid fixes" and design decisions prioritizing efficient setup. This setup required specific hardening steps to be skipped in our playbook (such as those relating to WinRM).
+    - This project contains multiple "bandaid fixes" and design decisions prioritizing efficient setup. This setup required specific hardening steps to be skipped in our playbook (such as those relating to WinRM). 
 
 # Recommendations
 - Document

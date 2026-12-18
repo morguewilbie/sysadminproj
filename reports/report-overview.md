@@ -3,7 +3,8 @@
 Compliance scans were run on both Linux servers (`ponyboy` and `johnnycade`) and one Windows server `dallas` before and after hardening to highlight compliance progress after running the hardening playbooks. This directory contains reports from each of the tested servers and are consolidated in this document.
 
 ## Ponyboy
-
+![asdf](../assets/ponyboy-postharden.png)
+After hardening, `ponyboy` earned an **OpenSCAP score of 81.85%**.
 
 ## Dallas
 
